@@ -7,6 +7,7 @@ storage, and authorization layers have been ported and reviewed.
 
 import json
 from workers import WorkerEntrypoint, Response
+from urllib.parse import urlparse
 
 
 APP_VERSION = "0.1.0-cloudflare-scaffold"
@@ -23,7 +24,7 @@ def json_response(payload, status=200):
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         method = request.method.upper()
-        path = request.url.split("?", 1)[0].rstrip("/") or "/"
+        path = urlparse(request.url).path.rstrip("/") or "/"
 
         if method == "GET" and path in ("/", "/health"):
             return json_response({"ok": True, "service": "AuroraToolsTS", "status": "scaffold_ready"})
