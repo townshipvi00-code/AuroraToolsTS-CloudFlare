@@ -3,5 +3,8 @@
   "name": "auroratoolsts-cloudflare",
   "main": "src/worker.py",
   "compatibility_date": "2026-12-26",
-  "compatibility_flags": ["python_workers"]
+  "compatibility_flags": [
+    "python_workers",
+    "disable_python_external_sdk"
+  ]
 }
